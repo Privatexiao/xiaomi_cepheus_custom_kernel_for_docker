@@ -10,8 +10,8 @@ export CLANG_TRIPLE=aarch64-linux-gnu-
 export CROSS_COMPILE=aarch64-linux-gnu-
 export CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 export CLANG_PREBUILT_BIN=${CLANG_PATH}/bin
-export CC="ccache clang"
-export CXX="ccache clang++"
+export CC="clang"
+export CXX="clang++"
 export LD=ld.lld
 export LLVM=1
 export LLVM_IAS=1
@@ -21,7 +21,8 @@ export SUBARCH=arm64
 echo "===================Setup Environment==================="
 git clone --depth=1 https://gitlab.com/jjpprrrr/prelude-clang.git $CLANG_PATH
 git clone https://github.com/osm0sis/AnyKernel3 $ANYKERNEL_PATH
-sh -c "$(curl -sSL https://github.com/akhilnarang/scripts/raw/master/setup/android_build_env.sh/)"
+sudo apt-get update
+sudo apt-get install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu flex bison bc libssl-dev
 
 echo "=========================Clean========================="
 rm -rf $KERNEL_PATH/out/ *.zip
